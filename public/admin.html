@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyGift Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tropical-green: #4CAF50;
+      --fresh-lime: #8BC34A;
+      --warm-orange: #FF9800;
+      --berry-red: #E91E63;
+      --cream: #FFF9E6;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--cream) 0%, #E8F5E9 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Login Screen */
+    .admin-login {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px var(--shadow);
+    }
+
+    .admin-login h2 {
+      color: var(--tropical-green);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .admin-login input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 2px solid var(--tropical-green);
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .admin-login button {
+      width: 100%;
+      padding: 15px;
+      background: var(--tropical-green);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .admin-login button:hover {
+      background: var(--fresh-lime);
+    }
+
+    /* Dashboard */
+    .header {
+      background: linear-gradient(135deg, var(--tropical-green), var(--fresh-lime));
+      color: white;
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px var(--shadow);
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 2em;
+    }
+
+    .header button {
+      background: white;
+      color: var(--tropical-green);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .header button:hover {
+      transform: scale(1.05);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .admin-tabs button {
+      flex: 1;
+      padding: 15px;
+      background: white;
+      border: 2px solid var(--tropical-green);
+      color: var(--tropical-green);
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .admin-tabs button.active {
+      background: var(--tropical-green);
+      color: white;
+    }
+
+    .admin-tabs button:hover {
+      transform: translateY(-2px);
+    }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .order-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px var(--shadow);
+      border-left: 5px solid var(--warm-orange);
+      transition: all 0.3s;
+    }
+
+    .order-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px var(--shadow);
+    }
+
+    .order-card.preparing {
+      border-left-color: var(--warm-orange);
+    }
+
+    .order-card.ready {
+      border-left-color: var(--tropical-green);
+    }
+
+    .order-card .order-num {
+      font-size: 2.5em;
+      font-weight: 900;
+      color: var(--tropical-green);
+      margin-bottom: 10px;
+    }
+
+    .order-card .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 0.9em;
+    }
+
+    .status-preparing {
+      background: #FFF3E0;
+      color: var(--warm-orange);
+    }
+
+    .status-ready {
+      background: #E8F5E9;
+      color: var(--tropical-green);
+    }
+
+    .order-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 1em;
+      transition: all 0.3s;
+    }
+
+    .order-card button:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-status {
+      background: var(--warm-orange);
+      color: white;
+    }
+
+    .btn-complete {
+      background: var(--tropical-green);
+      color: white;
+    }
+
+    .inventory-table {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+
+    .inventory-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .inventory-table th {
+      background: var(--tropical-green);
+      color: white;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .inventory-table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .stock-bar {
+      width: 100%;
+      height: 25px;
+      background: #f0f0f0;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stock-bar-fill {
+      height: 100%;
+      transition: all 0.3s;
+      border-radius: 12px;
+    }
+
+    .stock-high { background: var(--tropical-green); }
+    .stock-medium { background: var(--warm-orange); }
+    .stock-low { background: var(--berry-red); }
+
+    .stock-controls button {
+      padding: 8px 15px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .stock-controls button:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-add { background: var(--tropical-green); color: white; }
+    .btn-remove { background: var(--berry-red); color: white; }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state .emoji {
+      font-size: 4em;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .orders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="admin-login">
+      <h2>🔐 Admin Login</h2>
+      <input type="text" id="username" placeholder="Username" value="admin">
+      <input type="password" id="password" placeholder="Password" value="admin123">
+      <button onclick="admin.login()">Login</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+      <div class="header">
+        <h1>🔧 Admin Dashboard</h1>
+        <button onclick="admin.logout()">Logout</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="active" onclick="admin.switchTab('orders')">📋 Orders Queue</button>
+        <button onclick="admin.switchTab('inventory')">📦 Inventory</button>
+      </div>
+
+      <div id="ordersTab">
+        <div class="orders-grid" id="ordersGrid"></div>
+      </div>
+
+      <div id="inventoryTab" class="hidden">
+        <div class="inventory-table" id="inventoryTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Shared data management
+    const sharedData = {
+      currentOrderNumber: 1,
+      maxOrderNumber: 50,
+      orders: [],
+      
+      menu: [
+        // Lemonades
+        { id: 1, name: 'Strawberry Lemonade', emoji: '🍓', price: 95, category: 'lemonade', stock: 45 },
+        { id: 2, name: 'Blueberry Carrots', emoji: '🫐', price: 115, category: 'lemonade', stock: 38 },
+        { id: 3, name: 'Watermelon Melon', emoji: '🍉', price: 105, category: 'lemonade', stock: 42 },
+        { id: 4, name: 'Melon Fun', emoji: '🍈', price: 100, category: 'lemonade', stock: 35 },
+        { id: 5, name: 'Cacona Cheese', emoji: '🥥', price: 110, category: 'lemonade', stock: 28 },
+        { id: 6, name: 'Cucumber Fresh', emoji: '🥒', price: 95, category: 'lemonade', stock: 50 },
+        { id: 7, name: 'Chia Seeds Delight', emoji: '🌱', price: 105, category: 'lemonade', stock: 18 },
+        { id: 8, name: 'Kiwi Seeds', emoji: '🥝', price: 115, category: 'lemonade', stock: 22 },
+        { id: 9, name: 'Mixed Berries', emoji: '🍇', price: 115, category: 'lemonade', stock: 40 },
+        
+        // Snacks
+        { id: 10, name: 'Creamy Carbonara', emoji: '🍝', price: 125, category: 'snack', stock: 30 },
+        { id: 11, name: 'Penne Pesto', emoji: '🌿', price: 120, category: 'snack', stock: 25 },
+        { id: 12, name: 'Tteokbokki', emoji: '🍢', price: 110, category: 'snack', stock: 35 },
+        { id: 13, name: 'Lasagna', emoji: '🧀', price: 125, category: 'snack', stock: 20 },
+        { id: 14, name: 'Mac and Cheese', emoji: '🧈', price: 115, category: 'snack', stock: 28 },
+        { id: 15, name: 'Green Salad', emoji: '🥗', price: 95, category: 'snack', stock: 45 },
+        { id: 16, name: 'Overnight Oats', emoji: '🥣', price: 100, category: 'snack', stock: 32 },
+        { id: 17, name: 'Herb Crust Pizza', emoji: '🍕', price: 125, category: 'snack', stock: 15 }
+      ],
+
+      init() {
+        this.loadData();
+      },
+
+      loadData() {
+        const saved = localStorage.getItem('mygift_data');
+        if (saved) {
+          try {
+            const data = JSON.parse(saved);
+            this.orders = data.orders || [];
+            this.menu = data.menu || this.menu;
+            this.currentOrderNumber = data.currentOrderNumber || 1;
+          } catch (e) {
+            console.error('Error loading data:', e);
+          }
+        }
+      },
+
+      saveData() {
+        const data = {
+          orders: this.orders,
+          menu: this.menu,
+          currentOrderNumber: this.currentOrderNumber
+        };
+        localStorage.setItem('mygift_data', JSON.stringify(data));
+      }
+    };
+
+    sharedData.init();
+
+    const admin = {
+      init() {
+        this.checkAuth();
+        setInterval(() => {
+          if (this.isLoggedIn()) {
+            this.renderOrders();
+          }
+        }, 2000);
+      },
+
+      checkAuth() {
+        const isAuth = sessionStorage.getItem('admin_authenticated');
+        if (isAuth === 'true') {
+          this.showDashboard();
+        }
+      },
+
+      login() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (username === 'admin' && password === 'admin123') {
+          sessionStorage.setItem('admin_authenticated', 'true');
+          this.showDashboard();
+        } else {
+          alert('Invalid credentials! Use admin/admin123');
+        }
+      },
+
+      logout() {
+        sessionStorage.removeItem('admin_authenticated');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('dashboard').classList.add('hidden');
+      },
+
+      isLoggedIn() {
+        return sessionStorage.getItem('admin_authenticated') === 'true';
+      },
+
+      showDashboard() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        this.renderOrders();
+      },
+
+      switchTab(tab) {
+        document.querySelectorAll('.admin-tabs button').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (tab === 'orders') {
+          document.getElementById('ordersTab').classList.remove('hidden');
+          document.getElementById('inventoryTab').classList.add('hidden');
+          this.renderOrders();
+        } else {
+          document.getElementById('ordersTab').classList.add('hidden');
+          document.getElementById('inventoryTab').classList.remove('hidden');
+          this.renderInventory();
+        }
+      },
+
+      renderOrders() {
+        const activeOrders = sharedData.orders.filter(o => o.status !== 'completed');
+
+        if (activeOrders.length === 0) {
+          document.getElementById('ordersGrid').innerHTML = `
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <div class="emoji">📭</div>
+              <h3>No Active Orders</h3>
+              <p>Orders will appear here when customers place them</p>
+            </div>
+          `;
+          return;
+        }
+
+        document.getElementById('ordersGrid').innerHTML = activeOrders.map(order => `
+          <div class="order-card ${order.status}">
+            <div class="order-num">#${order.orderNumber}</div>
+            <span class="status-badge status-${order.status}">
+              ${order.status === 'preparing' ? '👨‍🍳 Preparing' : '✅ Ready to Serve'}
+            </span>
+            <div style="margin: 15px 0; font-size: 0.95em;">
+              ${order.items.map(item => `<div style="margin: 5px 0;">${item.emoji} ${item.name} x${item.quantity}</div>`).join('')}
+            </div>
+            <div style="font-weight: 700; margin: 10px 0; font-size: 1.1em;">Total: ₱${order.total}</div>
+            <div style="font-size: 0.9em; color: #666; margin: 5px 0;">
+              <strong>Pickup:</strong> ${order.pickupTime}
+            </div>
+            <div style="font-size: 0.85em; color: #999;">
+              ${new Date(order.timestamp).toLocaleTimeString()}
+            </div>
+            ${order.status === 'preparing' ?
+              `<button class="btn-status" onclick="admin.updateOrderStatus(${order.orderNumber}, 'ready')">Mark as Ready ✓</button>` :
+              `<button class="btn-complete" onclick="admin.completeOrder(${order.orderNumber})">Complete Order 🎉</button>`
+            }
+          </div>
+        `).join('');
+      },
+
+      updateOrderStatus(orderNumber, status) {
+        const order = sharedData.orders.find(o => o.orderNumber === orderNumber);
+        if (order) {
+          order.status = status;
+          sharedData.saveData();
+          this.renderOrders();
+        }
+      },
+
+      completeOrder(orderNumber) {
+        const order = sharedData.orders.find(o => o.orderNumber === orderNumber);
+        if (order) {
+          order.status = 'completed';
+          sharedData.saveData();
+          this.renderOrders();
+        }
+      },
+
+      renderInventory() {
+        document.getElementById('inventoryTable').innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Stock Level</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sharedData.menu.map(item => {
+                const percent = Math.min((item.stock / 100) * 100, 100);
+                const barClass = item.stock > 50 ? 'stock-high' : item.stock > 20 ? 'stock-medium' : 'stock-low';
+
+                return `
+                  <tr>
+                    <td><strong>${item.emoji} ${item.name}</strong></td>
+                    <td>
+                      <div class="stock-bar">
+                        <div class="stock-bar-fill ${barClass}" style="width: ${percent}%"></div>
+                      </div>
+                    </td>
+                    <td><strong style="font-size: 1.1em;">${item.stock}</strong> units</td>
+                    <td class="stock-controls">
+                      <button class="btn-add" onclick="admin.adjustStock(${item.id}, 10)">+10</button>
+                      <button class="btn-remove" onclick="admin.adjustStock(${item.id}, -10)">-10</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      },
+
+      adjustStock(itemId, delta) {
+        const item = sharedData.menu.find(m => m.id === itemId);
+        if (item) {
+          item.stock = Math.max(0, item.stock + delta);
+          sharedData.saveData();
+          this.renderInventory();
+        }
+      }
+    };
+
+    // Initialize
+    admin.init();
+  </script>
+</body>
+</html>

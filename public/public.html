@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyGift Fresh Lemonade & SnackBar - Order Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tropical-green: #4CAF50;
+      --fresh-lime: #8BC34A;
+      --lemon-yellow: #FDD835;
+      --warm-orange: #FF9800;
+      --berry-red: #E91E63;
+      --cream: #FFF9E6;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--cream) 0%, #E8F5E9 100%);
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* QR Landing Page */
+    .qr-landing {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .qr-landing h1 {
+      font-family: 'Satisfy', cursive;
+      font-size: 3.5em;
+      color: var(--tropical-green);
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px var(--shadow);
+    }
+
+    .qr-landing .emoji {
+      font-size: 4em;
+      margin: 20px 0;
+      animation: bounce 2s infinite;
+    }
+
+    .qr-landing .btn-start {
+      background: var(--tropical-green);
+      color: white;
+      border: none;
+      padding: 20px 50px;
+      font-size: 1.5em;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--shadow);
+      transition: all 0.3s;
+      margin-top: 30px;
+    }
+
+    .qr-landing .btn-start:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px var(--shadow);
+      background: var(--fresh-lime);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--tropical-green), var(--fresh-lime));
+      color: white;
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px var(--shadow);
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-family: 'Satisfy', cursive;
+      font-size: 2.5em;
+    }
+
+    .order-number-display {
+      background: white;
+      color: var(--tropical-green);
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-size: 1.8em;
+      font-weight: 700;
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    /* Menu Grid */
+    .menu-section {
+      margin-bottom: 40px;
+    }
+
+    .category-title {
+      font-size: 2em;
+      color: var(--tropical-green);
+      margin-bottom: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 15px var(--shadow);
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px var(--shadow);
+    }
+
+    .menu-item .emoji {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    .menu-item h3 {
+      color: var(--tropical-green);
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    .menu-item .price {
+      color: var(--warm-orange);
+      font-size: 1.5em;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .menu-item .stock-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    .stock-available { background: #E8F5E9; color: var(--tropical-green); }
+    .stock-low { background: #FFF3E0; color: var(--warm-orange); }
+    .stock-out { background: #FFEBEE; color: var(--berry-red); }
+
+    .menu-item button {
+      width: 100%;
+      padding: 12px;
+      background: var(--tropical-green);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .menu-item button:hover {
+      background: var(--fresh-lime);
+    }
+
+    .menu-item button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 400px;
+      height: 100vh;
+      background: white;
+      box-shadow: -5px 0 20px var(--shadow);
+      padding: 30px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .cart-header {
+      font-size: 1.8em;
+      color: var(--tropical-green);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .cart-item {
+      padding: 15px;
+      background: var(--cream);
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .cart-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cart-item h4 {
+      color: var(--tropical-green);
+      font-size: 1.1em;
+    }
+
+    .qty-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .qty-controls button {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 2px solid var(--tropical-green);
+      background: white;
+      color: var(--tropical-green);
+      font-size: 1.2em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .qty-controls button:hover {
+      background: var(--tropical-green);
+      color: white;
+    }
+
+    .qty-controls span {
+      font-size: 1.2em;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .cart-total {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--cream);
+      border-radius: 12px;
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--tropical-green);
+      text-align: center;
+    }
+
+    .time-selector {
+      margin: 20px 0;
+    }
+
+    .time-selector label {
+      display: block;
+      color: var(--tropical-green);
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .time-selector input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--tropical-green);
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-order {
+      width: 100%;
+      padding: 18px;
+      background: var(--tropical-green);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.3em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .btn-order:hover {
+      background: var(--fresh-lime);
+      transform: translateY(-2px);
+    }
+
+    .btn-order:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Order Confirmation */
+    .order-confirmation {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      text-align: center;
+      z-index: 2000;
+      animation: slideIn 0.5s ease;
+    }
+
+    .order-confirmation .order-number {
+      font-size: 5em;
+      color: var(--tropical-green);
+      font-weight: 900;
+      margin: 20px 0;
+    }
+
+    .order-confirmation h2 {
+      color: var(--tropical-green);
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    .order-confirmation p {
+      font-size: 1.2em;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    .order-confirmation .payment-note {
+      background: var(--lemon-yellow);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .order-confirmation button {
+      margin-top: 20px;
+      padding: 15px 40px;
+      background: var(--tropical-green);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes slideIn {
+      from { transform: translate(-50%, -60%); opacity: 0; }
+      to { transform: translate(-50%, -50%); opacity: 1; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .cart-sidebar {
+        width: 100%;
+      }
+      
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container" id="app">
+    <!-- QR Landing Page -->
+    <div id="qrLanding" class="qr-landing">
+      <h1>🍋 MyGift Fresh Lemonade & SnackBar</h1>
+      <div class="emoji">🍹🥗</div>
+      <p style="font-size: 1.3em; color: #666; margin: 20px 0;">Welcome! Ready to order?</p>
+      <button class="btn-start" onclick="app.startOrdering()">📱 Start Ordering</button>
+    </div>
+
+    <!-- Customer Ordering Interface -->
+    <div id="customerInterface" class="hidden">
+      <div class="header">
+        <div>
+          <h1>🍋 MyGift Lemonade</h1>
+          <p style="margin-top: 5px; font-size: 1.1em;">Fresh & Delicious!</p>
+        </div>
+        <div class="order-number-display" id="currentServing">
+          Now Serving: <span id="servingNumber">-</span>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div class="menu-section">
+        <h2 class="category-title">🍹 Fresh Lemonades</h2>
+        <div class="menu-grid" id="lemonadeMenu"></div>
+      </div>
+
+      <div class="menu-section">
+        <h2 class="category-title">🥗 Delicious Snacks</h2>
+        <div class="menu-grid" id="snackMenu"></div>
+      </div>
+
+      <!-- Cart Sidebar -->
+      <div class="cart-sidebar">
+        <h2 class="cart-header">🛒 Your Order</h2>
+        <div id="cartItems"></div>
+        
+        <div class="time-selector">
+          <label>⏰ Pickup Time (Optional)</label>
+          <input type="time" id="pickupTime" placeholder="Leave empty for ASAP">
+        </div>
+
+        <div class="cart-total">
+          Total: ₱<span id="cartTotal">0</span>
+        </div>
+
+        <button class="btn-order" id="btnPlaceOrder" onclick="app.placeOrder()">
+          Place Order (Pay at Counter)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Shared data management
+    const sharedData = {
+      currentOrderNumber: 1,
+      maxOrderNumber: 50,
+      orders: [],
+      
+      menu: [
+        // Lemonades
+        { id: 1, name: 'Strawberry Lemonade', emoji: '🍓', price: 95, category: 'lemonade', stock: 45 },
+        { id: 2, name: 'Blueberry Carrots', emoji: '🫐', price: 115, category: 'lemonade', stock: 38 },
+        { id: 3, name: 'Watermelon Melon', emoji: '🍉', price: 105, category: 'lemonade', stock: 42 },
+        { id: 4, name: 'Melon Fun', emoji: '🍈', price: 100, category: 'lemonade', stock: 35 },
+        { id: 5, name: 'Cacona Cheese', emoji: '🥥', price: 110, category: 'lemonade', stock: 28 },
+        { id: 6, name: 'Cucumber Fresh', emoji: '🥒', price: 95, category: 'lemonade', stock: 50 },
+        { id: 7, name: 'Chia Seeds Delight', emoji: '🌱', price: 105, category: 'lemonade', stock: 18 },
+        { id: 8, name: 'Kiwi Seeds', emoji: '🥝', price: 115, category: 'lemonade', stock: 22 },
+        { id: 9, name: 'Mixed Berries', emoji: '🍇', price: 115, category: 'lemonade', stock: 40 },
+        
+        // Snacks
+        { id: 10, name: 'Creamy Carbonara', emoji: '🍝', price: 125, category: 'snack', stock: 30 },
+        { id: 11, name: 'Penne Pesto', emoji: '🌿', price: 120, category: 'snack', stock: 25 },
+        { id: 12, name: 'Tteokbokki', emoji: '🍢', price: 110, category: 'snack', stock: 35 },
+        { id: 13, name: 'Lasagna', emoji: '🧀', price: 125, category: 'snack', stock: 20 },
+        { id: 14, name: 'Mac and Cheese', emoji: '🧈', price: 115, category: 'snack', stock: 28 },
+        { id: 15, name: 'Green Salad', emoji: '🥗', price: 95, category: 'snack', stock: 45 },
+        { id: 16, name: 'Overnight Oats', emoji: '🥣', price: 100, category: 'snack', stock: 32 },
+        { id: 17, name: 'Herb Crust Pizza', emoji: '🍕', price: 125, category: 'snack', stock: 15 }
+      ],
+
+      init() {
+        this.loadData();
+      },
+
+      loadData() {
+        const saved = localStorage.getItem('mygift_data');
+        if (saved) {
+          try {
+            const data = JSON.parse(saved);
+            this.orders = data.orders || [];
+            this.menu = data.menu || this.menu;
+            this.currentOrderNumber = data.currentOrderNumber || 1;
+          } catch (e) {
+            console.error('Error loading data:', e);
+          }
+        }
+      },
+
+      saveData() {
+        const data = {
+          orders: this.orders,
+          menu: this.menu,
+          currentOrderNumber: this.currentOrderNumber
+        };
+        localStorage.setItem('mygift_data', JSON.stringify(data));
+      },
+
+      getNextOrderNumber() {
+        const num = this.currentOrderNumber;
+        this.currentOrderNumber = this.currentOrderNumber >= this.maxOrderNumber ? 1 : this.currentOrderNumber + 1;
+        this.saveData();
+        return num;
+      },
+
+      addOrder(order) {
+        this.orders.push(order);
+        this.saveData();
+      }
+    };
+
+    sharedData.init();
+
+    const app = {
+      cart: [],
+      
+      init() {
+        this.renderMenu();
+        this.updateServingNumber();
+        setInterval(() => this.updateServingNumber(), 3000);
+      },
+
+      startOrdering() {
+        document.getElementById('qrLanding').classList.add('hidden');
+        document.getElementById('customerInterface').classList.remove('hidden');
+      },
+
+      renderMenu() {
+        const lemonades = sharedData.menu.filter(item => item.category === 'lemonade');
+        const snacks = sharedData.menu.filter(item => item.category === 'snack');
+
+        document.getElementById('lemonadeMenu').innerHTML = lemonades.map(item => this.createMenuItem(item)).join('');
+        document.getElementById('snackMenu').innerHTML = snacks.map(item => this.createMenuItem(item)).join('');
+      },
+
+      createMenuItem(item) {
+        const stockStatus = item.stock > 50 ? 'available' : item.stock > 20 ? 'low' : item.stock > 0 ? 'low' : 'out';
+        const stockText = item.stock > 50 ? 'Available' : item.stock > 20 ? 'Low Stock' : item.stock > 0 ? `Only ${item.stock}` : 'Out of Stock';
+        
+        return `
+          <div class="menu-item">
+            <span class="stock-badge stock-${stockStatus}">${stockText}</span>
+            <div class="emoji">${item.emoji}</div>
+            <h3>${item.name}</h3>
+            <div class="price">₱${item.price}</div>
+            <button onclick="app.addToCart(${item.id})" ${item.stock === 0 ? 'disabled' : ''}>
+              ${item.stock === 0 ? 'Sold Out' : 'Add to Cart'}
+            </button>
+          </div>
+        `;
+      },
+
+      addToCart(itemId) {
+        const item = sharedData.menu.find(m => m.id === itemId);
+        if (!item || item.stock === 0) return;
+
+        const existing = this.cart.find(c => c.id === itemId);
+        if (existing) {
+          if (existing.quantity < item.stock) {
+            existing.quantity++;
+          } else {
+            alert('Not enough stock!');
+            return;
+          }
+        } else {
+          this.cart.push({ ...item, quantity: 1 });
+        }
+        
+        this.renderCart();
+      },
+
+      updateQuantity(itemId, delta) {
+        const item = this.cart.find(c => c.id === itemId);
+        const menuItem = sharedData.menu.find(m => m.id === itemId);
+        
+        if (item) {
+          item.quantity += delta;
+          if (item.quantity <= 0) {
+            this.cart = this.cart.filter(c => c.id !== itemId);
+          } else if (item.quantity > menuItem.stock) {
+            item.quantity = menuItem.stock;
+            alert('Not enough stock!');
+          }
+        }
+        
+        this.renderCart();
+      },
+
+      renderCart() {
+        const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        document.getElementById('cartItems').innerHTML = this.cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-header">
+              <h4>${item.emoji} ${item.name}</h4>
+              <span>₱${item.price * item.quantity}</span>
+            </div>
+            <div class="qty-controls">
+              <button onclick="app.updateQuantity(${item.id}, -1)">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="app.updateQuantity(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `).join('');
+        
+        document.getElementById('cartTotal').textContent = total;
+        document.getElementById('btnPlaceOrder').disabled = this.cart.length === 0;
+      },
+
+      placeOrder() {
+        if (this.cart.length === 0) return;
+
+        const pickupTime = document.getElementById('pickupTime').value;
+        const orderNumber = sharedData.getNextOrderNumber();
+        const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+        const order = {
+          orderNumber,
+          items: [...this.cart],
+          total,
+          pickupTime: pickupTime || 'ASAP',
+          status: 'preparing',
+          timestamp: new Date().toISOString()
+        };
+
+        // Deduct inventory
+        this.cart.forEach(cartItem => {
+          const menuItem = sharedData.menu.find(m => m.id === cartItem.id);
+          if (menuItem) {
+            menuItem.stock -= cartItem.quantity;
+          }
+        });
+
+        sharedData.addOrder(order);
+
+        // Show confirmation
+        this.showOrderConfirmation(order);
+
+        // Reset cart
+        this.cart = [];
+        document.getElementById('pickupTime').value = '';
+        this.renderCart();
+        this.renderMenu();
+      },
+
+      showOrderConfirmation(order) {
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999;';
+        
+        const confirmation = document.createElement('div');
+        confirmation.className = 'order-confirmation';
+        confirmation.innerHTML = `
+          <h2>✅ Order Placed Successfully!</h2>
+          <div class="order-number">#${order.orderNumber}</div>
+          <p><strong>Your Order Number</strong></p>
+          <p>Pickup Time: ${order.pickupTime}</p>
+          <p>Total: ₱${order.total}</p>
+          <div class="payment-note">
+            💰 Please pay ₱${order.total} at the counter<br>
+            Show this number when picking up!
+          </div>
+          <button onclick="this.parentElement.parentElement.remove(); document.querySelector('.order-confirmation').previousElementSibling.remove();">Done</button>
+        `;
+        
+        document.body.appendChild(overlay);
+        document.body.appendChild(confirmation);
+      },
+
+      updateServingNumber() {
+        const readyOrders = sharedData.orders.filter(o => o.status === 'ready');
+        if (readyOrders.length > 0) {
+          document.getElementById('servingNumber').textContent = readyOrders[0].orderNumber;
+        } else {
+          const preparing = sharedData.orders.filter(o => o.status === 'preparing');
+          if (preparing.length > 0) {
+            document.getElementById('servingNumber').textContent = `${preparing[0].orderNumber} (Preparing)`;
+          } else {
+            document.getElementById('servingNumber').textContent = '-';
+          }
+        }
+      }
+    };
+
+    // Initialize app
+    app.init();
+  </script>
+</body>
+</html>
